@@ -5,7 +5,6 @@ class TrafficCorridorModel:
     """Stores assigned PRJ-12 parameters and physical traffic functions."""
 
     def __init__(self):
-        #BPR parameters: Route 1 (Highway) and Route 2 (Arterial bypass)
         self.t01 = 14.0
         self.C1 = 2400.0
         self.alpha1 = 0.15
@@ -14,10 +13,8 @@ class TrafficCorridorModel:
         self.C2 = 1600.0
         self.alpha2 = 0.25
         self.beta2 = 3.5
-        # Assigned demand sweep and travel-time budgets
         self.Q_tot_list = [1800.0, 2600.0, 3400.0, 4200.0, 5000.0]
         self.t_budget_list = [16.0, 20.0, 25.0, 35.0]
-        #Greenshields parameters for LWR shockwave speed (q_max = 80 * 120 / 4 = 2400 veh/h)
         self.v_free = 80.0   # km/h
         self.k_jam = 120.0   # veh/km
     #1. BPR travel-time functions (Workstreams B & D)
@@ -62,7 +59,6 @@ class TrafficCorridorModel:
                     neighbors.append((r + 1) * grid_size + c)  # south
                 if r - 1 >= 0:
                     neighbors.append((r - 1) * grid_size + c)  # north
-                # Boundary nodes have higher exit fractions than interior nodes
                 if len(neighbors) == 4:
                     stay_prob = recirc_factor
                 elif len(neighbors) == 3:
